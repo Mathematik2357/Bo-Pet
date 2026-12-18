@@ -1,8 +1,24 @@
 # DesktopPet
 
-**v1.1.1 正式版 · Windows x64 与 Apple Silicon macOS 14.6+**
+Windows x64 和 Apple Silicon macOS 14.6+ 的桌面伙伴。支持换装、散步、番茄钟、中英文、快捷启动和可选的 AI 聊天。
 
-从本地归档 `releases/v1.1.1/` 选择对应平台的 ZIP，按 `SHA256SUMS.txt` 核对文件。Windows 解压后直接运行 EXE。Mac 使用 Ad-hoc 签名，尚未 Apple 公证。详见[安装说明](docs/MAC_INSTALL.md)和[更新日志](CHANGELOG.md)。
+**私有开发仓库 · PM-1**　源自已验收的 v1.1.1。这个工作区不附带历史安装包，旧版成品留在原始仓库的 releases/v1.1.1/。Mac 版使用 Ad-hoc 签名，未公证。
+
+[快速上手](docs/DEVELOPMENT.md) · [架构](docs/ARCHITECTURE.md) · [素材](docs/ASSETS.md) · [参与协作](CONTRIBUTING.md) · [交接](docs/HANDOFF.md) · [更新记录](CHANGELOG.md)
+
+## 开发者快速启动
+
+Windows 安装 CPython 3.14.7 x64 后在仓库根目录的 PowerShell 运行下列命令。
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B scripts/run_tests.py
+$env:DESKTOPPET_DATA_DIR = Join-Path $PWD '.local-tests/manual'
+.\.venv\Scripts\python.exe main.py
+```
+
+更多选项见 [双系统开发与构建说明](docs/DEVELOPMENT.md)。[Mac 安装说明](docs/MAC_INSTALL.md) 适用于已有安装包的用户。
 
 ## 快捷启动
 
@@ -38,66 +54,9 @@ Windows 与 M3 MacBook Air（Sonoma 14.6）已完成人工验收。Mac 人物窗
 
 分享对应平台的发布 ZIP。请勿附带用户目录、环境文件或开发者工作区。首次使用且没有可迁移配置时，程序从初音默认服装、零好感度、空聊天记录和空本机凭据开始。
 
-## 安装与源码运行
+## 角色与配置
 
-此项目使用 Python 3.14.7。PyQt6 用于运行桌宠，Pillow 用于生成 GIF、托盘图和转换 EXE 图标，PyInstaller 用于构建 EXE。
-
-```powershell
-# 在项目根目录运行，使用已安装的 Python 3.14 x64
-$petPython = py -3.14 -c "import sys; print(sys.executable)"
-& $petPython -m pip install -r .\requirements.txt
-& $petPython .\main.py
-```
-
-在同一项目目录执行下面的命令，可用当前的 `assets/hatsune/skins/default/character.png` 重新生成待机 GIF、点击 GIF 和托盘图。
-
-```powershell
-& $petPython .\generate_assets.py
-```
-
-## 构建 Windows 单文件 EXE
-
-在项目根目录使用上述解释器运行：
-
-```powershell
-.\build.ps1 -Python $petPython
-```
-
-[完整构建脚本](build.ps1) 使用 `& $Python -m PyInstaller @options main.py`，其中包含 `--onefile --noconsole --name DesktopPet`、初音图标、独立临时 spec 与 work 目录，并为 41 个正式文件逐个传入 `--add-data 源路径:相对目录`。QtNetwork 及 TLS 插件由 PyInstaller 收集。正式 EXE 和 ZIP 输出到 `releases/v1.1.1/`。同名 EXE 存在时停止，不覆盖 dist 正式版。请确认回归成功且生成了相应 SHA-256 文件后再分享。构建脚本在开头输出临时目录，核验完成后可清理该次目录。
-
-## 素材和配置
-
-在 EXE 同级新建 `assets/<角色>/skins/<皮肤>/`，放入透明 character.png 后重启。建议使用小写英文、数字、下划线或连字符命名目录。仅安装可信资源，外部人设也会影响模型回复。角色目录不配置接口和凭据。
-
-托盘的「切换角色」与「换装」分别选择角色和服装。初音未来（hatsune）支持默认服装（default）与连帽睡衣（pajamas），胡桃（hutao）的默认服装是往生堂堂主。
-
-```text
-assets/<角色>/
-  meta.json
-  tray_icon.png（可选）
-  dialogues.json
-  sounds/
-    click.wav 或 click_1.wav、click_2.wav 等
-    drop.wav 或 drop_1.wav、drop_2.wav 等
-  skins/<皮肤>/
-    meta.json
-    character.png
-    actions/
-      hover.png、drag.png、sleep.png、sweat.png、walk.png、walk_2.png
-```
-
-- `tray_icon.png` 是角色级可选资源，推荐 64×64 透明 PNG。依次检查同角色的外部和内置头像。缺失、损坏或全透明时，从本角色默认皮肤主图、当前皮肤主图依次尝试在内存中裁切临时头像，均不可用时显示渐变圆球。
-- `py generate_assets.py --tray-only hutao` 仅生成指定角色头像。可追加 `--crop 0.144 0 0.856 0.52` 指定去除透明边距后的左、上、右、下比例（0 到 1）。不带参数时沿用原有初音 GIF 和头像生成流程。
-- 两级 `meta.json` 均使用 `{"name":"显示名称"}`，无效时显示目录名。仅列出主图能解码且有可见像素的皮肤及拥有有效皮肤的角色。隐藏目录、候选区和初音旧版 original 备份不参与菜单。
-- 动作依次对应悬停、拖拽、睡觉、流汗、两帧走路。使用透明 PNG，沿用主图画布与脚底锚点。动作失效时使用同皮肤主图，缺少第二步时保留第一步与起伏。初音旧 GIF 和托盘图保留在角色目录一级。
-- 源码从项目 assets 读取。打包后优先使用 EXE 同级 assets，重复路径只扫描一次。外部同名皮肤主图有效时整套覆盖，动作不跨层混用。外部主图无效时回退内置同名皮肤。
-- 角色共用 `dialogues.json`。单击用 click_lines 数组，scheduled_greetings 按 HH:MM 映射到台词数组。pomodoro_start 可含 {minutes}，pomodoro_end 和 cpu_high 用于休息与高负载提醒。外部台词按字段和时段覆盖，缺项使用同角色内置内容，无可用内容时使用中性提示或跳过问候。
-- 聊天人设 system_prompt 为字符串。ai_missing_key、ai_thinking、ai_timeout、ai_auth_error、ai_rate_limit、ai_insufficient_balance、ai_network_error 和 ai_error 可用字符串或数组。缺省使用同角色内置字段或中性提示。
-- 音效按点击、落地独立选择外部有效集合，缺失时回退同角色内置集合，否则静音。普通与编号 WAV 一起去重，两条交替，更多时随机避开上一次。正式音效为 44.1 kHz 单声道 16 位 PCM。
-- 分别运行 `py generate_sounds.py hatsune` 或 `py generate_sounds.py hutao` 重新生成对应角色音效。不带角色时沿用初音。可追加 `--output 目标目录` 隔离输出。
-- current_character、current_skin 保存当前选择，skin_by_character 按角色记忆服装。启动依次尝试保存组合、同角色 default、hatsune/default。最终主图失效时提示错误并启用兜底显示。
-- 两种运行方式都读写 `%APPDATA%\DesktopPet\config.json`。首次启动且该文件缺失时，源码版会尝试迁移项目根目录的旧 `config.json`，EXE 会尝试迁移 `%USERPROFILE%\MyCode\DesktopPet\config.json`。旧配置不可用时写入默认设置。AppData 中已有的配置优先。
-- 窗口版的资源或配置错误会记录到 `%APPDATA%\DesktopPet\DesktopPet.log`。素材历史备份与预览保存在项目目录，个人设置随用户账号保存在 AppData。
+详见 [角色与皮肤制作](docs/ASSETS.md)。
 
 ## AI 对话设置（DLC 8A）
 
