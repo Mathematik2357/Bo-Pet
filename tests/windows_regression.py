@@ -131,8 +131,8 @@ if __name__ == "__main__":
         check()
     else:
         sys.path.insert(0, str(ROOT))
-        import diagnostics
-        import main
+        from desktop_pet import diagnostics
+        from desktop_pet import app as main
         from PyQt6.QtNetwork import QSslSocket
         # No public network. Use the existing release assertions against
         # local HTTP and the real Windows Qt event loop and DPAPI.

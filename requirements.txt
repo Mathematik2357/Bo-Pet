@@ -1,11 +1,1 @@
-# Quick Launch uses Windows COM and Qt. Candidate verification uses pefile via PyInstaller.
-# 运行（QtNetwork 和 Windows TLS 由 PyQt6 提供）
-PyQt6==6.12.1
-PyQt6-Qt6==6.12.1
-psutil==7.2.2
-
-# 素材制作与 EXE 图标转换
-Pillow==13.0.0
-
-# Windows 构建
-PyInstaller==6.22.3
+-r requirements/windows.lock.txt

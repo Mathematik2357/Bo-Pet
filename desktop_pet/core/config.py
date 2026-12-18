@@ -6,9 +6,9 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from ai_providers import DEFAULT_MODEL, DEFAULT_URL, PROVIDERS, levels
-from ai_security import AIError, OFFICIAL, binding, origin
-from resource_paths import DEFAULT_CHARACTER, DEFAULT_SKIN, is_asset_key, user_data_dir
+from desktop_pet.ai.ai_providers import DEFAULT_MODEL, DEFAULT_URL, PROVIDERS, levels
+from desktop_pet.ai.ai_security import AIError, OFFICIAL, binding, origin
+from desktop_pet.core.resource_paths import DEFAULT_CHARACTER, DEFAULT_SKIN, is_asset_key, user_data_dir
 
 
 CONFIG_PATH = user_data_dir() / "config.json"
@@ -18,7 +18,7 @@ GREETING_PATH = user_data_dir() / "hourly_greetings.sqlite3"
 LEGACY_CONFIG_PATH = (
     Path.home() / "MyCode" / "DesktopPet" / "config.json"
     if getattr(sys, "frozen", False)
-    else Path(__file__).resolve().with_name("config.json")
+    else Path(__file__).resolve().parents[2] / "config.json"
 )
 SCALE_RANGE = (25, 200)
 OPACITY_RANGE = (10, 100)

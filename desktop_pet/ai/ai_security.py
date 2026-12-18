@@ -5,7 +5,7 @@ import re
 import sys
 from urllib.parse import urlsplit
 
-from ai_providers import DEFAULT_MODEL, DEFAULT_URL
+from desktop_pet.ai.ai_providers import DEFAULT_MODEL, DEFAULT_URL
 OFFICIAL = "https://api.deepseek.com:443"
 
 
@@ -96,7 +96,7 @@ _session = None
 
 
 def _vault(operation, source, token, key=None):
-    from macos_keychain import item
+    from desktop_pet.platforms.macos.macos_keychain import item
     if not re.fullmatch(r"keychain:v1:[0-9a-f]{32}", token):
         raise AIError("decrypt", "无法识别本机凭据，请重新填写或清除。")
     try:

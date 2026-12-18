@@ -12,8 +12,8 @@ from PyQt6.QtCore import QProcess, QSaveFile, QIODevice, QUrl, Qt, pyqtSignal
 from PyQt6.QtGui import QAction, QDesktopServices
 from PyQt6.QtWidgets import (QFileDialog, QGridLayout, QInputDialog, QLabel, QListWidget,
                              QMessageBox, QPushButton, QVBoxLayout, QWidget)
-from config import CONFIG_PATH
-from i18n import language, tr
+from desktop_pet.core.config import CONFIG_PATH
+from desktop_pet.core.i18n import language, tr
 
 KINDS = ("app", "folder", "web", "store")
 COMMON = ("Codex", "DeepSeek Harness", "Visual Studio Code")
@@ -95,7 +95,7 @@ def resolve(kind, raw):
         return web_url(raw)
     if kind == "store":
         require(sys.platform == "win32")
-        import launch_windows as win
+        from desktop_pet.platforms.windows import launch_windows as win
         require(raw == win.CODEX and win.installed())
         return raw
     path = local(raw)
@@ -107,7 +107,7 @@ def resolve(kind, raw):
         return mac_app(path)
     require(sys.platform == "win32")
     if path.suffix.lower() == ".lnk":
-        import launch_windows as win
+        from desktop_pet.platforms.windows import launch_windows as win
         require(path.is_file() and path.stat().st_size < 1024 * 1024)
         target, args, work = win.read_link(path)
         require(not args)
@@ -125,7 +125,7 @@ def entry(kind, raw, name):
 
 def dispatch(kind, target):
     if kind == "store":
-        import launch_windows as win
+        from desktop_pet.platforms.windows import launch_windows as win
         return win.activate_codex()
     if kind == "app" and sys.platform == "win32":
         ok, _ = QProcess.startDetached(str(target), [], str(target.parent))
@@ -149,7 +149,7 @@ def detect(name):
             if path.exists():
                 return entry("app", str(path), name)
     elif sys.platform == "win32":
-        import launch_windows as win
+        from desktop_pet.platforms.windows import launch_windows as win
         if name == "Codex" and win.installed():
             return entry("store", win.CODEX, name)
         for key in ("APPDATA", "ProgramData"):

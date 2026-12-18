@@ -1,4 +1,4 @@
-"""Create a local, flat allowlisted checkout without Git metadata or user data."""
+"""Create a local allowlisted checkout without Git metadata or user data."""
 from pathlib import Path
 import hashlib
 import re
@@ -6,10 +6,41 @@ import sys
 
 from macos_build import ROOT, assets
 
-MODULES = """quick_launch i18n ai_providers ai_client ai_security ai_settings asset_catalog bubble character_sprite chat_history
-chat_session chat_window config cpu_monitor diagnostics dialogues macos_keychain macos_ui
-main pomodoro resource_paths sound_effects""".split()
-FILES = [*(name + ".py" for name in MODULES), *assets(), "requirements-macos.txt",
+MODULES = [
+    "desktop_pet.ai.ai_client",
+    "desktop_pet.ai.ai_providers",
+    "desktop_pet.ai.ai_security",
+    "desktop_pet.ai.chat_history",
+    "desktop_pet.ai.chat_session",
+    "desktop_pet.app",
+    "desktop_pet.core.asset_catalog",
+    "desktop_pet.core.config",
+    "desktop_pet.core.dialogues",
+    "desktop_pet.core.i18n",
+    "desktop_pet.core.resource_paths",
+    "desktop_pet.diagnostics",
+    "desktop_pet.pet.character_sprite",
+    "desktop_pet.platforms.macos.macos_keychain",
+    "desktop_pet.platforms.macos.macos_ui",
+    "desktop_pet.services.cpu_monitor",
+    "desktop_pet.services.pomodoro",
+    "desktop_pet.services.quick_launch",
+    "desktop_pet.services.sound_effects",
+    "desktop_pet.ui.ai_settings",
+    "desktop_pet.ui.bubble",
+    "desktop_pet.ui.chat_window",
+]
+FILES = ["main.py",
+         "desktop_pet/__init__.py",
+         "desktop_pet/ai/__init__.py",
+         "desktop_pet/core/__init__.py",
+         "desktop_pet/pet/__init__.py",
+         "desktop_pet/platforms/__init__.py",
+         "desktop_pet/platforms/macos/__init__.py",
+         "desktop_pet/services/__init__.py",
+         "desktop_pet/ui/__init__.py",
+         "requirements/runtime.txt", "requirements/dev.txt", "requirements/macos.lock.txt",
+         *(name.replace(".", "/") + ".py" for name in MODULES), *assets(), "requirements-macos.txt",
          "build_macos.sh", "tools/macos_build.py", "tests/macos_release.py",
          "tests/test_render.py", "tests/test_quick_launch.py", "tests/test_platforms.py", "tests/test_locales.py", "tests/test_providers.py", "tests/windows_regression.py", ".github/workflows/build-macos.yml",
          "docs/MAC_BUILD.md"]

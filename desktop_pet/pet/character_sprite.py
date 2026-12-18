@@ -4,7 +4,7 @@ from math import pi, sin, tau
 from PyQt6.QtCore import QRect, QRectF, Qt
 from PyQt6.QtGui import QImage, QImageReader, QPainter
 
-from resource_paths import is_asset_key, is_regular_asset
+from desktop_pet.core.resource_paths import is_asset_key, is_regular_asset
 
 
 logger = logging.getLogger(__name__)

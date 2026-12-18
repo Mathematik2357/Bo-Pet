@@ -4,8 +4,8 @@ import logging
 from dataclasses import dataclass
 from pathlib import Path
 
-from character_sprite import SkinSprite
-from resource_paths import DEFAULT_CHARACTER, DEFAULT_SKIN, asset_roots, is_asset_key, is_regular_asset
+from desktop_pet.pet.character_sprite import SkinSprite
+from desktop_pet.core.resource_paths import DEFAULT_CHARACTER, DEFAULT_SKIN, asset_roots, is_asset_key, is_regular_asset
 
 
 logger = logging.getLogger(__name__)

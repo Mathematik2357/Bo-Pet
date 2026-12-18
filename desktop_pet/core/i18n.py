@@ -3,7 +3,7 @@ import json
 import re
 from PyQt6.QtCore import QObject, pyqtSignal
 from PyQt6.QtWidgets import QLabel, QAbstractButton, QWidget, QTabWidget, QMessageBox
-from resource_paths import get_resource_path
+from desktop_pet.core.resource_paths import get_resource_path
 
 
 class Language(QObject):

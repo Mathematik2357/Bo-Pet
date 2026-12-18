@@ -1,7 +1,7 @@
 from math import ceil
 from time import monotonic
 
-from i18n import bind, language, tr
+from desktop_pet.core.i18n import bind, language, tr
 from PyQt6.QtCore import QObject, Qt, QTimer, pyqtSignal
 from PyQt6.QtWidgets import (
     QApplication,
@@ -13,7 +13,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
 )
 
-from config import POMODORO_RANGE
+from desktop_pet.core.config import POMODORO_RANGE
 
 
 class CountdownLabel(QLabel):

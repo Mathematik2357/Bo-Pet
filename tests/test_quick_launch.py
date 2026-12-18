@@ -21,11 +21,11 @@ def rejected(callback, *args):
 def check(tmp):
     os.environ["DESKTOPPET_DATA_DIR"] = str(tmp)
     os.environ.pop("DEEPSEEK_API_KEY", None)
-    from main import QApplication, DesktopPet, AIClient, ChatSession, ChatWindow, SettingsDialog, PetMenus
-    from config import load_config
-    from quick_launch import QuickLaunch, entry, launch, web_url
+    from desktop_pet.app import QApplication, DesktopPet, AIClient, ChatSession, ChatWindow, SettingsDialog, PetMenus
+    from desktop_pet.core.config import load_config
+    from desktop_pet.services.quick_launch import QuickLaunch, entry, launch, web_url
     from PyQt6.QtWidgets import QInputDialog
-    from i18n import language
+    from desktop_pet.core.i18n import language
     app = QApplication([])
     pet = DesktopPet(load_config())
     client = AIClient(app, mock=True)
@@ -69,7 +69,7 @@ def check(tmp):
         path.write_bytes(b"not an application")
         rejected(entry,"app",str(path),"test")
     if sys.platform=="win32":
-        import launch_windows
+        from desktop_pet.platforms.windows import launch_windows
         gui = tmp / "示例 GUI.exe"
         data = bytearray(158)
         data[:2]=b"MZ"

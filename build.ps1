@@ -1,7 +1,11 @@
-param([string]$Python = 'py')
+param([string]$Python = 'py', [switch]$TestBuild)
 $ErrorActionPreference = 'Stop'
 $env:PYTHONDONTWRITEBYTECODE = '1'
-$out = Join-Path $PSScriptRoot 'releases\v1.1.1'
+$out = if ($TestBuild) {
+    Join-Path $PSScriptRoot ('.local-tests/build-' + [guid]::NewGuid().ToString('N'))
+} else {
+    Join-Path $PSScriptRoot 'releases\v1.1.1'
+}
 $exe = Join-Path $out 'DesktopPet.exe'
 if (Test-Path -LiteralPath $exe) { throw 'Archive existing candidate first' }
 Set-Location -LiteralPath $PSScriptRoot

@@ -9,11 +9,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 
 def run():
-    from main import DesktopPet, QApplication, State
-    from config import load_config
+    from desktop_pet.app import DesktopPet, QApplication, State
+    from desktop_pet.core.config import load_config
     from PyQt6.QtGui import QImage, QPainter
     from PyQt6.QtCore import Qt
-    from macos_ui import suppress_shadow
+    from desktop_pet.platforms.macos.macos_ui import suppress_shadow
     app = QApplication([])
     with patch.object(sys, "platform", "darwin"):
         pet = DesktopPet(load_config())

@@ -36,16 +36,16 @@ def check(directory, port):
     os.environ["DESKTOPPET_DATA_DIR"] = directory
     os.environ.pop("DEEPSEEK_API_KEY", None)
     sys.path.insert(0, str(ROOT))
-    import config
-    import ai_security as auth
-    from ai_providers import PROVIDERS, plan, select
-    from ai_client import AIClient, parse_response
-    from main import QApplication, DesktopPet, ChatWindow, ChatSession, SettingsDialog
-    from chat_session import same_source, identity
+    from desktop_pet.core import config
+    from desktop_pet.ai import ai_security as auth
+    from desktop_pet.ai.ai_providers import PROVIDERS, plan, select
+    from desktop_pet.ai.ai_client import AIClient, parse_response
+    from desktop_pet.app import QApplication, DesktopPet, ChatWindow, ChatSession, SettingsDialog
+    from desktop_pet.ai.chat_session import same_source, identity
     from PyQt6.QtNetwork import QNetworkReply, QNetworkProxy
     from PyQt6.QtTest import QTest
     from PyQt6.QtWidgets import QMessageBox
-    from i18n import language
+    from desktop_pet.core.i18n import language
 
     app = QApplication([])
     if sys.platform == "win32":
@@ -116,7 +116,7 @@ def check(directory, port):
             ui.url.setText("https://example.org/chat")
             ui.models.setEditText("test")
         ui.key.setText("test-only")
-        with patch("ai_settings.confirm", return_value=QMessageBox.StandardButton.Yes):
+        with patch("desktop_pet.ui.ai_settings.confirm", return_value=QMessageBox.StandardButton.Yes):
             ui.test_connection()
             done()
         assert results[-1].code == "ok" and results[-1].content == ""
@@ -195,7 +195,7 @@ def check(directory, port):
         ui.reset()
         ui.save()
         assert active()=="new-open"
-        with patch("ai_settings.confirm",return_value=QMessageBox.StandardButton.Yes):
+        with patch("desktop_pet.ui.ai_settings.confirm",return_value=QMessageBox.StandardButton.Yes):
             ui.clear_saved()
         assert ui.source_id=="missing"
         switch("deepseek")

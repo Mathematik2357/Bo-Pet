@@ -1,5 +1,5 @@
 import json
-from i18n import language, tr
+from desktop_pet.core.i18n import language, tr
 import logging
 import re
 import sqlite3
@@ -7,7 +7,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from random import choice
 
-from resource_paths import is_regular_asset
+from desktop_pet.core.resource_paths import is_regular_asset
 
 
 logger = logging.getLogger(__name__)

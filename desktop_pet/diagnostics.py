@@ -11,8 +11,8 @@ from PyQt6.QtGui import QMouseEvent, QEnterEvent, QKeyEvent, QInputMethodEvent
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QSslSocket, QNetworkProxy
 from PyQt6.QtWidgets import QApplication
 
-from ai_security import credential, origin, AIError
-from config import CONFIG_PATH, load_config
+from desktop_pet.ai.ai_security import credential, origin, AIError
+from desktop_pet.core.config import CONFIG_PATH, load_config
 
 ROOT = CONFIG_PATH.parent
 
@@ -330,7 +330,7 @@ def chat(p, w, settings, tray):
     finally:
         net.local_port = port
     epoch = s.history.snapshot(s.role)[1]
-    from chat_session import identity
+    from desktop_pet.ai.chat_session import identity
     scope = identity(load_config())
     for _ in range(250):
         s.history.append(s.role, uuid4().hex, uuid4().hex, epoch, scope)
@@ -344,9 +344,9 @@ def chat(p, w, settings, tray):
 
 
 def candidate(app, p, settings, tray, phase):
-    from quick_launch import entry
-    from i18n import language
-    from ai_providers import plan
+    from desktop_pet.services.quick_launch import entry
+    from desktop_pet.core.i18n import language
+    from desktop_pet.ai.ai_providers import plan
     q = settings.quick
     if phase == "clean":
         assert not q.items
@@ -371,7 +371,7 @@ def candidate(app, p, settings, tray, phase):
     assert language.code == "zh_CN"
     record("localized menus, persisted shortcut, mock launch and AI model")
     if sys.platform == "darwin":
-        from macos_ui import _space_bridge
+        from desktop_pet.platforms.macos.macos_ui import _space_bridge
         assert len(app.desktop_menu.actions()[0].menu().actions()) == 9
         assert not settings.windowFlags() & Qt.WindowType.WindowStaysOnTopHint
         p.start_focus(25)
@@ -408,9 +408,9 @@ def run(app, p, w, settings, tray, phase):
         if sys.platform == "darwin":
             # Only reachable from main's isolated --self-check with a mock AI client.
             assert p.chat.client.mock and os.environ.get("DESKTOPPET_DATA_DIR")
-            from config import GREETING_PATH, HISTORY_DIR, LOG_PATH
-            from dialogues import claim_hourly_greeting
-            import macos_keychain
+            from desktop_pet.core.config import GREETING_PATH, HISTORY_DIR, LOG_PATH
+            from desktop_pet.core.dialogues import claim_hourly_greeting
+            from desktop_pet.platforms.macos import macos_keychain
             vault = {}
 
             def fake_item(operation, account, secret=None):
@@ -461,8 +461,8 @@ def run(app, p, w, settings, tray, phase):
             assert p.switch_character("hatsune") and len(p.chat.messages()) == 500
             assert p.switch_character("hutao")
         elif phase == "extension":
-            from dialogues import DEFAULT_PROMPT
-            from resource_paths import get_resource_path
+            from desktop_pet.core.dialogues import DEFAULT_PROMPT
+            from desktop_pet.core.resource_paths import get_resource_path
             cfg = load_config()
             assert p.switch_character("hatsune")
             assert p.switch_skin("default")

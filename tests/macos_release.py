@@ -23,7 +23,7 @@ ZIP = OUT / "DesktopPet-v1.1.1-macOS-arm64.zip"
 
 def check_resources():
     from PIL import Image
-    from macos_keychain import _frameworks
+    from desktop_pet.platforms.macos.macos_keychain import _frameworks
     _frameworks()  # Resolve system symbols only. No Keychain operations.
     for name in assets():
         path = ROOT / name

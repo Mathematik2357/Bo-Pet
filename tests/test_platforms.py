@@ -19,18 +19,18 @@ os.environ.pop("DEEPSEEK_API_KEY", None)
 
 from PyQt6.QtCore import QProcess, Qt, QRect
 from PyQt6.QtWidgets import QApplication, QMenu
-import ai_security as auth
-import config
-import macos_keychain
-import macos_ui
-import resource_paths as paths
-import sound_effects
-from asset_catalog import AssetCatalog
+from desktop_pet.ai import ai_security as auth
+from desktop_pet.core import config
+from desktop_pet.platforms.macos import macos_keychain
+from desktop_pet.platforms.macos import macos_ui
+from desktop_pet.core import resource_paths as paths
+from desktop_pet.services import sound_effects
+from desktop_pet.core.asset_catalog import AssetCatalog
 from tools.macos_build import assets
-from ai_client import AIClient
-from chat_session import ChatSession
-from chat_window import ChatWindow
-from main import DesktopPet, SettingsDialog, PetMenus, State
+from desktop_pet.ai.ai_client import AIClient
+from desktop_pet.ai.chat_session import ChatSession
+from desktop_pet.ui.chat_window import ChatWindow
+from desktop_pet.app import DesktopPet, SettingsDialog, PetMenus, State
 
 APP = QApplication([])
 MAC = "darwin"
@@ -188,14 +188,14 @@ class Platforms(unittest.TestCase):
             macos_ui.SpaceWatcher.sync(watcher)
             self.assertEqual([call.args[0] for call in factory.return_value.call_args_list], [104, 103])
             factory.side_effect = OSError
-            with self.assertLogs("macos_ui", level="WARNING") as log:
+            with self.assertLogs("desktop_pet.platforms.macos.macos_ui", level="WARNING") as log:
                 macos_ui.SpaceWatcher.sync(watcher)
             self.assertEqual(len(log.output), 1)
 
     def test_height(self):
         file = BASE / "height.json"
         file.write_text('{"custom": 42}')
-        with patch.object(config, "CONFIG_PATH", file), patch("main.random", return_value=0):
+        with patch.object(config, "CONFIG_PATH", file), patch("desktop_pet.app.random", return_value=0):
             cfg = config.load_config()
             self.assertFalse(json.loads(file.read_text())["walk_at_current_height"])
             p = DesktopPet(cfg)
@@ -324,7 +324,7 @@ class Platforms(unittest.TestCase):
             pet.start_focus(39)
             deadline = pet._pomodoro._deadline
             pet.move(pet.x(), pet._floor_y(pet._work_area()))
-            with patch("main.random", return_value=0):
+            with patch("desktop_pet.app.random", return_value=0):
                 pet._maybe_start_walk()
             self.assertEqual(pet.state, State.WALKING)
             for menu, start, stop in menus.entries:
@@ -355,18 +355,18 @@ class Platforms(unittest.TestCase):
         original = builtins.__import__
 
         def guarded(name, *args, **kwargs):
-            if name in ("windows_fullscreen", "winsound", "ctypes.wintypes"):
+            if name in ("desktop_pet.platforms.windows.windows_fullscreen", "winsound", "ctypes.wintypes"):
                 raise AssertionError(name)
             return original(name, *args, **kwargs)
 
         with patch.object(sys, "platform", MAC), patch.object(builtins, "__import__", guarded):
-            module = runpy.run_path(str(ROOT / "main.py"))
+            module = runpy.run_path(str(ROOT / "desktop_pet/app.py"))
             self.assertNotIn("is_foreground_fullscreen", module)
 
     def test_dpr(self):
         from PyQt6.QtGui import QImage, QPainter
         from PyQt6.QtCore import QRectF
-        from character_sprite import SkinSprite, paint_sprite, _alpha_bounds
+        from desktop_pet.pet.character_sprite import SkinSprite, paint_sprite, _alpha_bounds
         sprite = SkinSprite(ROOT / "assets/hatsune/skins/default/character.png")
         boxes = []
         for ratio in (1, 2, 1):
@@ -395,7 +395,7 @@ class Platforms(unittest.TestCase):
 
     def test_work_area(self):
         from PyQt6.QtCore import QTimer, QEvent
-        from i18n import language
+        from desktop_pet.core.i18n import language
         client = AIClient(APP, mock=True)
         pet = DesktopPet(config.load_config())
         pet.chat = ChatSession(pet, client)
@@ -443,8 +443,8 @@ class Platforms(unittest.TestCase):
 
     def test_stability(self):
         from PyQt6.QtCore import QTimer, QEvent
-        from chat_history import History
-        from dialogues import claim_hourly_greeting
+        from desktop_pet.ai.chat_history import History
+        from desktop_pet.core.dialogues import claim_hourly_greeting
         from unittest.mock import patch
         base = BASE/"stable"
         base.mkdir()

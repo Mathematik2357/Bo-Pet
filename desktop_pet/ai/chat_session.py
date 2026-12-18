@@ -1,13 +1,13 @@
 """Role-scoped request lifetime independent of chat window visibility."""
 from dataclasses import replace
-from i18n import language, tr, request_prompt
+from desktop_pet.core.i18n import language, tr, request_prompt
 from PyQt6.QtCore import QObject, pyqtSignal
 
 from hashlib import sha256
-from ai_security import AIError, origin
-from chat_history import History, HistoryError
-from config import load_config
-from dialogues import load_role_dialogues
+from desktop_pet.ai.ai_security import AIError, origin
+from desktop_pet.ai.chat_history import History, HistoryError
+from desktop_pet.core.config import load_config
+from desktop_pet.core.dialogues import load_role_dialogues
 
 STATUS = {
     "missing": "ai_missing_key", "key": "ai_auth_error", "decrypt": "ai_auth_error",

@@ -1,15 +1,15 @@
 """Reusable chat view. Network ownership stays with ChatSession."""
-from i18n import bind, language, tr
+from desktop_pet.core.i18n import bind, language, tr
 from PyQt6.QtCore import Qt, pyqtSignal, QSize, QTimer
 from PyQt6.QtGui import QColor, QTextBlockFormat, QTextCharFormat, QTextCursor, QTextOption
 from PyQt6.QtWidgets import (QApplication, QHBoxLayout, QLabel, QMessageBox, QPlainTextEdit,
                              QPushButton, QTextEdit, QVBoxLayout, QWidget)
 
-from ai_security import AIError
-from ai_providers import PROVIDERS
-from chat_session import identity, same_source
-from chat_history import HistoryError
-from config import load_config
+from desktop_pet.ai.ai_security import AIError
+from desktop_pet.ai.ai_providers import PROVIDERS
+from desktop_pet.ai.chat_session import identity, same_source
+from desktop_pet.ai.chat_history import HistoryError
+from desktop_pet.core.config import load_config
 
 
 class Composer(QPlainTextEdit):

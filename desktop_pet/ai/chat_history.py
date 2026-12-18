@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from PyQt6.QtCore import QLockFile
 
-from config import HISTORY_DIR
+from desktop_pet.core.config import HISTORY_DIR
 
 MAX_MESSAGES = 500
 CLEAR_CONFIRMATION = "清空当前角色所有服装共用的聊天记录及损坏备份，并取消当前请求？其他角色不受影响。此操作无法撤销。"

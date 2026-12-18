@@ -15,8 +15,8 @@ def preflight(names):
     planned = set(assets())
     assert len(planned) == len(names) == 41 and planned == set(names)
     assert planned == {f for f in FILES if f.startswith("assets/")}
-    assert {"i18n", "ai_providers", "quick_launch", "macos_ui", "macos_keychain"} <= set(MODULES)
-    assert (ROOT / "launch_windows.py").is_file()
+    assert {"desktop_pet.core.i18n", "desktop_pet.ai.ai_providers", "desktop_pet.services.quick_launch", "desktop_pet.platforms.macos.macos_ui", "desktop_pet.platforms.macos.macos_keychain"} <= set(MODULES)
+    assert (ROOT / "desktop_pet/platforms/windows/launch_windows.py").is_file()
     assert {p.relative_to(ROOT).as_posix() for p in (ROOT/"assets").rglob("*")
             if p.is_file() and "original" not in p.parts} == planned
     assert len(FILES)==len(set(FILES))
@@ -51,7 +51,7 @@ def verify(path):
         assert pkg.extract(names[n]) == (ROOT/n).read_bytes()
     modules = pkg.open_embedded_archive("PYZ.pyz").toc
     assert not {"workspace","agent_backend"}.intersection(modules)
-    assert {"i18n","ai_providers","quick_launch","launch_windows","windows_fullscreen"} <= set(modules)
+    assert {"desktop_pet.core.i18n","desktop_pet.ai.ai_providers","desktop_pet.services.quick_launch","desktop_pet.platforms.windows.launch_windows","desktop_pet.platforms.windows.windows_fullscreen"} <= set(modules)
     for n in names:
         assert not set(Path(n).parts) & {"history", ".git", "_asset_candidates", "asset_history", "original"}
         assert Path(n).name not in ("config.json", "quick_launch.json", "work_sessions.json", "checks.txt")

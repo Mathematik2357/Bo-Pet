@@ -6,8 +6,8 @@ from uuid import uuid4
 from PyQt6.QtCore import QObject, QTimer, QUrl, Qt, pyqtSignal
 from PyQt6.QtNetwork import QNetworkAccessManager, QNetworkRequest, QNetworkReply, QSslSocket
 
-from ai_security import AIError, credential, validate
-from ai_providers import plan
+from desktop_pet.ai.ai_security import AIError, credential, validate
+from desktop_pet.ai.ai_providers import plan
 
 
 @dataclass(frozen=True)

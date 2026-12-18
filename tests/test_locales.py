@@ -28,10 +28,10 @@ def check(tmp):
     os.environ["DESKTOPPET_DATA_DIR"] = tmp
     os.environ.pop("DEEPSEEK_API_KEY", None)
     sys.path.insert(0, str(ROOT))
-    from main import QApplication, AIClient, DesktopPet, ChatSession, ChatWindow, PetMenus, SettingsDialog
-    from config import load_config
-    from i18n import language, request_prompt
-    from dialogues import load_role_dialogues
+    from desktop_pet.app import QApplication, AIClient, DesktopPet, ChatSession, ChatWindow, PetMenus, SettingsDialog
+    from desktop_pet.core.config import load_config
+    from desktop_pet.core.i18n import language, request_prompt
+    from desktop_pet.core.dialogues import load_role_dialogues
 
     def read(path):
         return json.loads((ROOT / "assets" / path).read_text("utf-8-sig"))
@@ -58,7 +58,7 @@ def check(tmp):
     from unittest.mock import patch
     p.show()
     p._bubble.dismiss()
-    with patch("main.datetime") as clock, patch.object(p, "_say") as say:
+    with patch("desktop_pet.app.datetime") as clock, patch.object(p, "_say") as say:
         clock.now.return_value = datetime(2020, 1, 2, 10, 0)
         p._check_hourly_greeting()
         settings.locale_box.setCurrentIndex(1)
@@ -97,7 +97,7 @@ def check(tmp):
     assert chat.name.text() == "Hu Tao"
     assert "25 minutes" in p._dialogues.line("pomodoro_start", minutes=25)
     assert load_role_dialogues([]).click_lines == ("Hello!",)
-    subprocess.run([sys.executable,"-B","-c","from config import load_config; assert load_config().language=='en_US'"],
+    subprocess.run([sys.executable,"-B","-c","from desktop_pet.core.config import load_config; assert load_config().language=='en_US'"],
                    cwd=ROOT, check=True)
     menus.close()
     p.stop_focus()

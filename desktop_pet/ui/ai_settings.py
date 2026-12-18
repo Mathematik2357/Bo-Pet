@@ -1,14 +1,14 @@
 import sys
 from dataclasses import replace
 
-from i18n import tr, confirm
+from desktop_pet.core.i18n import tr, confirm
 from PyQt6.QtCore import pyqtSignal
 from PyQt6.QtWidgets import (QCheckBox, QComboBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
                              QMessageBox, QPushButton, QWidget)
 
-from ai_security import AIError, credential, describe, origin, save_credentials, validate
-from ai_providers import PROVIDERS, levels, select
-from config import load_config, save_config
+from desktop_pet.ai.ai_security import AIError, credential, describe, origin, save_credentials, validate
+from desktop_pet.ai.ai_providers import PROVIDERS, levels, select
+from desktop_pet.core.config import load_config, save_config
 
 
 class AISettings(QWidget):

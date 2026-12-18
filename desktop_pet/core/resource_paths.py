@@ -48,7 +48,7 @@ def get_resource_path(*parts):
         resources = bundle / "Contents/Resources"
         if (resources / "assets").is_dir():
             return resources.joinpath(*parts)
-    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
     return base.joinpath(*parts)
 
 
@@ -60,7 +60,7 @@ def asset_roots(builtin=None, external=None):
     if builtin is None:
         builtin = get_resource_path("assets")
     if external is None:
-        program = Path(sys.executable) if getattr(sys, "frozen", False) else Path(__file__)
+        program = Path(sys.executable) if getattr(sys, "frozen", False) else Path(__file__).resolve().parents[2] / "main.py"
         external = (app_bundle() or program.resolve()).parent / "assets"
 
     roots = []

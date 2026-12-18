@@ -39,15 +39,20 @@ def check_binary(path, *, bundled=True):
         raise SystemExit(f"Unverified Sonoma compatibility {versions}: {path}")
 
 
-def prepare(work):
-    if sys.version_info[:3] != (3, 14, 7):
-        raise SystemExit("Use CPython 3.14.7")
-    check_binary(Path(sys.executable).resolve(), bundled=False)
-    for line in (ROOT / "requirements-macos.txt").read_text().splitlines():
+def verify_versions(path):
+    for line in path.read_text().splitlines():
         if "==" in line:
             name, version = line.split("==")
             if importlib.metadata.version(name) != version:
                 raise SystemExit(f"Expected {line}")
+
+
+def prepare(work):
+    if sys.version_info[:3] != (3, 14, 7):
+        raise SystemExit("Use CPython 3.14.7")
+    check_binary(Path(sys.executable).resolve(), bundled=False)
+    for filename in ("runtime.txt", "dev.txt", "macos.lock.txt"):
+        verify_versions(ROOT / "requirements" / filename)
     for name in assets():
         path = ROOT / name
         if not path.is_file() or path.resolve() != path:

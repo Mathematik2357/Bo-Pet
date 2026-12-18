@@ -4,7 +4,7 @@ from math import cos, tau
 from PIL import GifImagePlugin, Image, ImageOps, ImageSequence
 
 
-from resource_paths import DEFAULT_CHARACTER, DEFAULT_SKIN, get_character_path, get_skin_path, is_asset_key
+from desktop_pet.core.resource_paths import DEFAULT_CHARACTER, DEFAULT_SKIN, get_character_path, get_skin_path, is_asset_key
 
 
 ASSET_DIR = get_character_path(DEFAULT_CHARACTER)

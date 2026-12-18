@@ -15,7 +15,7 @@ CLICK_PEAK = 0.3640231068949056
 DROP_PEAK = 0.385
 CLICK_GAIN_DB = 2.8
 DROP_GAIN_DB = -2.8
-SOUNDS_DIR = Path(__file__).resolve().parent / "assets" / "hatsune" / "sounds"
+SOUNDS_DIR = Path(__file__).resolve().parents[1] / "assets" / "hatsune" / "sounds"
 
 
 def smoothstep(value):
