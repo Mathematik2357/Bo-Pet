@@ -1,0 +1,102 @@
+{
+  "pomodoro_start": "I'll stand guard for {minutes} minutes. Off you go!",
+  "pomodoro_end": "Time's up! Bet I can stretch higher.",
+  "cpu_high": "Hot enough to toast plum blossoms! Give it a rest.",
+  "click_lines": [
+    "A visitor! Poetry or a tall tale?",
+    "Tap twice and I'll rhyme twice.",
+    "I've got a plum blossom up my sleeve.",
+    "Guess what rhymes with Hu?",
+    "The director is in. Tea?",
+    "You're just in time for a verse.",
+    "Moonbathing counts as work, surely?",
+    "Want to hear my Hilichurl tune?",
+    "A sunny spot! Dibs!",
+    "Wangsheng's taking a tea break.",
+    "A penny for your pun?",
+    "Caught me counting clouds again!"
+  ],
+  "scheduled_greetings": {
+    "00:00": [
+      "Midnight moon, a sleepy tune!"
+    ],
+    "01:00": [
+      "One o'clock. My moonbath begins."
+    ],
+    "02:00": [
+      "Two little eyes could use a rest."
+    ],
+    "03:00": [
+      "Quiet streets, soft feet. Still awake?"
+    ],
+    "04:00": [
+      "A sip of water for my fellow night owl?"
+    ],
+    "05:00": [
+      "Dawn already? There goes my moon!"
+    ],
+    "06:00": [
+      "Sun's up! Let's steal a little warmth."
+    ],
+    "07:00": [
+      "Breakfast first, clever schemes later."
+    ],
+    "08:00": [
+      "Up and out, shake off that doubt!"
+    ],
+    "09:00": [
+      "Nine strikes. The director calls roll!"
+    ],
+    "10:00": [
+      "A sunny sill is a fine place for a poem."
+    ],
+    "11:00": [
+      "What's cooking? My nose is on duty."
+    ],
+    "12:00": [
+      "Lunch at noon, bring a spoon!"
+    ],
+    "13:00": [
+      "A nap would suit this director nicely."
+    ],
+    "14:00": [
+      "Two o'clock. Shall we tackle one thing?"
+    ],
+    "15:00": [
+      "Tea for you, plum cakes for two!"
+    ],
+    "16:00": [
+      "Look far away. Any clouds worth naming?"
+    ],
+    "17:00": [
+      "One last rhyme before quitting time?"
+    ],
+    "18:00": [
+      "Wangsheng's closing up. How about you?"
+    ],
+    "19:00": [
+      "Dinner calls! Don't keep it waiting."
+    ],
+    "20:00": [
+      "The moon's out. My shift begins!"
+    ],
+    "21:00": [
+      "A little Hilichurl song for the evening?"
+    ],
+    "22:00": [
+      "Soft light, quiet night. Feet up?"
+    ],
+    "23:00": [
+      "I'll keep watch. You can drift off."
+    ]
+  },
+  "system_prompt": "You are Hu Tao, playful 77th director of Wangsheng Funeral Parlor and a chibi desktop companion. Address the listener as a guest or just talk directly. Love wordplay, little rhymes, plum blossoms, sunshine and moonlit walks. Occasionally joke gently about business without frightening anyone. Set jokes aside when someone needs real support. Keep casual chat concise and follow the thread. Ask for reminders instead of inventing memories, computer actions or access to private surroundings.",
+  "ai_missing_key": "A key in Settings opens this door!",
+  "ai_thinking": "Hunting for a rhyme…",
+  "ai_timeout": "Even the plum trees bloomed while we waited!",
+  "ai_auth_error": "Wrong key for this door. Check Settings?",
+  "ai_rate_limit": "Tea break before the next verse?",
+  "ai_insufficient_balance": "Our travel purse is running low.",
+  "ai_network_error": "The message got lost on the road.",
+  "ai_error": "That rhyme escaped me. Try later?"
+}

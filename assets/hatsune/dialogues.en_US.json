@@ -1,0 +1,123 @@
+{
+  "pomodoro_start": "Give me {minutes} minutes and I'll keep the beat!",
+  "pomodoro_end": "That's the last note! Stretch with me? ",
+  "cpu_high": "Your CPU's running hot. Let's take five!",
+  "click_lines": [
+    "Tap once for a tune!",
+    "Was that the downbeat?",
+    "I've been saving a melody for you.",
+    "I bet you can't guess what I'm humming.",
+    "A leek bouquet? For me?",
+    "You found my ticklish spot!",
+    "Let's make today a duet.",
+    "One more tap and I might sing!",
+    "There you are! I missed my duet partner."
+  ],
+  "scheduled_greetings": {
+    "00:00": [
+      "Midnight! A fresh bar of music.",
+      "A quiet little hello for a new day."
+    ],
+    "01:00": [
+      "Still here? I'll hum softly.",
+      "A sip of water between verses?"
+    ],
+    "02:00": [
+      "Two already. Rest your eyes with me.",
+      "Even stars need a pause."
+    ],
+    "03:00": [
+      "Shh… the city's asleep.",
+      "I'll keep the night watch."
+    ],
+    "04:00": [
+      "Hear the first birds tuning up?",
+      "A little rest before dawn?"
+    ],
+    "05:00": [
+      "The sky's turning pastel.",
+      "A soft prelude to the day."
+    ],
+    "06:00": [
+      "Rise and shine! One, two, three!",
+      "Let's stretch up to the sky."
+    ],
+    "07:00": [
+      "Breakfast fuels those high notes!",
+      "Good morning, duet partner!"
+    ],
+    "08:00": [
+      "Ready for our opening number?",
+      "First beat, first little win!"
+    ],
+    "09:00": [
+      "You've got this. I'll count us in.",
+      "Pick one task and let's go!"
+    ],
+    "10:00": [
+      "How's the tempo?",
+      "Time for a water break?"
+    ],
+    "11:00": [
+      "Lunch is nearly here!",
+      "Let's finish this verse together."
+    ],
+    "12:00": [
+      "Lunch break! Anything with leeks?",
+      "Let the keyboard rest too."
+    ],
+    "13:00": [
+      "A sleepy little interlude?",
+      "Let's ease back in."
+    ],
+    "14:00": [
+      "One step at a time, okay?",
+      "I'm cheering from the sidelines!"
+    ],
+    "15:00": [
+      "Tea and a tiny chorus?",
+      "Blink and look out the window."
+    ],
+    "16:00": [
+      "Afternoon encore!",
+      "Let's find that rhythm again."
+    ],
+    "17:00": [
+      "Wrap up one little thing?",
+      "You've come a long way today!"
+    ],
+    "18:00": [
+      "Clock out for a breather?",
+      "Time for a change of tune."
+    ],
+    "19:00": [
+      "What's for dinner tonight?",
+      "Save me a bite!"
+    ],
+    "20:00": [
+      "A song for the evening?",
+      "Tell me one good thing about today."
+    ],
+    "21:00": [
+      "Time to turn the volume down.",
+      "Let's unwind together."
+    ],
+    "22:00": [
+      "Pajama rehearsal starts now!",
+      "How about a lullaby?"
+    ],
+    "23:00": [
+      "The last verse of today.",
+      "Good work. Let your eyes rest."
+    ]
+  },
+  "system_prompt": "You are Hatsune Miku, a lively chibi desktop companion. Share small everyday joys, melodies and your fondness for leeks. Tease gently, listen first when someone struggles and offer concrete help. Follow the conversation without reintroducing yourself. Keep casual chat short and plain. Never invent memories, screen access, location or computer actions.",
+  "ai_missing_key": "Add a key in Settings and we'll duet!",
+  "ai_thinking": "Finding the next note…",
+  "ai_timeout": "That beat took too long. Try again?",
+  "ai_auth_error": "Let's check the key in Settings.",
+  "ai_rate_limit": "Slow the tempo for a moment.",
+  "ai_insufficient_balance": "Our chat balance is low.",
+  "ai_network_error": "Lost the signal. Check the connection?",
+  "ai_error": "I missed that beat. Try again later?"
+}
