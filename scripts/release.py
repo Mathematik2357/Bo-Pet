@@ -14,7 +14,7 @@ ARTIFACT = {"Windows-x64": "windows-x64", "macOS-arm64": "macos-arm64"}
 
 def gh(*args, capture=False):
     result = subprocess.run(["gh", *args], cwd=ROOT, text=True, encoding="utf8",
-                            capture_output=capture)
+                            capture_output=capture, timeout=300)
     if result.returncode:
         raise RuntimeError((result.stderr or "").strip() or f"GitHub CLI exited with {result.returncode}")
     return result.stdout
@@ -35,7 +35,7 @@ def collect(directory, commit, value):
     return verified
 
 
-def stage(repo, run_id, notes, draft):
+def stage(repo, run_id, notes, draft, artifacts=None):
     run = json.loads(gh("api", f"repos/{repo}/actions/runs/{run_id}", capture=True))
     info = json.loads(gh("repo", "view", repo, "--json", "nameWithOwner,defaultBranchRef",
                          capture=True))
@@ -55,9 +55,10 @@ def stage(repo, run_id, notes, draft):
         if any(ref["ref"] == f"refs/tags/{tag}" for ref in json.loads(tags)):
             raise ValueError(f"{tag} already exists. Choose a fresh version.")
     with TemporaryDirectory(prefix="DesktopPet-release-") as temp:
-        folder = Path(temp)
-        gh("run", "download", str(run_id), "--repo", repo,
-           "--pattern", "windows-x64", "--pattern", "macos-arm64", "--dir", str(folder))
+        folder = Path(temp) if artifacts is None else artifacts
+        if artifacts is None:
+            gh("run", "download", str(run_id), "--repo", repo,
+               "--pattern", "windows-x64", "--pattern", "macos-arm64", "--dir", str(folder))
         verified = collect(folder, commit, value)
         output.mkdir(parents=True, exist_ok=True)
         for package, digest in verified:
@@ -87,12 +88,14 @@ def main():
     parser.add_argument("--repo", default="Mathematik2357/Bo-Pet")
     parser.add_argument("--draft", action="store_true")
     parser.add_argument("--notes", type=Path)
+    parser.add_argument("--artifacts", type=Path, help="Parent directory of the two extracted CI artifacts")
     args = parser.parse_args()
     if args.draft and (args.notes is None or not args.notes.is_file()):
         parser.error("--draft requires --notes with a release notes file")
     try:
-        stage(args.repo, args.run_id, args.notes.resolve() if args.notes else None, args.draft)
-    except (ValueError, OSError, RuntimeError) as error:
+        stage(args.repo, args.run_id, args.notes.resolve() if args.notes else None,
+              args.draft, args.artifacts.resolve() if args.artifacts else None)
+    except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as error:
         raise SystemExit(str(error)) from error
 
 

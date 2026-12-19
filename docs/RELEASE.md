@@ -14,6 +14,8 @@ gh run list --workflow release.yml
 .\.venv\Scripts\python.exe -B -m scripts.release <运行编号>
 ```
 
+CLI 下载超时时，可以从同一次 Actions 运行下载两个产物，分别解压到同一父目录下的 `windows-x64/` 和 `macos-arm64/`，在发版命令追加 `--artifacts <父目录>`。工具继续核对运行编号、提交和里面的 ZIP 校验值。
+
 两个任务都会使用锁定依赖，执行原生测试、构建、解压和启动复测。Mac 使用现有 Ad-hoc 签名，目标 Sonoma 14.6，未公证。GitHub 标准运行器上的测试与实体 Mac 的焦点、重影、Spaces 和音效听感分别验收。公开仓库的 Actions 产物可被有访问权限的 GitHub 用户下载。普通同学应使用正式 Release 中的 ZIP。
 
 ## 草稿与最终发布
