@@ -1,7 +1,14 @@
-# DesktopPet · 内部 Mac 构建快照
+# macOS 构建
 
-仅供私有仓库的默认分支手动运行 build-macos.yml。请勿开启 push 构建。使用原生 arm64 macOS 15 标准 runner，部署目标 14.6，单次限时 20 分钟。无需配置 API Key、Apple ID 或签名证书。
+正式版本通过 [双系统发版流程](RELEASE.md) 在原生 ARM64 运行器构建。开发者也可在 Apple Silicon Mac 上使用 CPython 3.14.7 和 Xcode Command Line Tools 本地验证。
 
-工作流使用 CPython 3.14.7、requirements-macos.txt 和 bash build_macos.sh。检查导入和资源、模拟钥匙串及回环会话，并通过无认证的公开 HTTPS HEAD 请求检查 TLS。在独立工作目录验证应用副本及 ditto 解压副本。失败时先读报错，修复后再决定是否重新运行。
+```bash
+python3.14 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements-macos.txt
+PYTHON="$PWD/.venv/bin/python" bash build_macos.sh
+.venv/bin/python -B tests/macos_release.py release
+```
 
-仅保留 desktop-pet-arm64 构建产物三天，包含原始 ZIP、SHA-256 和报告。下载后比对校验值，Windows 不重压 APP。临时签名未经 Apple 公证。云端通过后仍需要 M3 Sonoma 14.6 人工确认。
+脚本根据 `VERSION` 生成应用元数据和 ZIP 文件名，检查正式资源、Mach-O 架构及 macOS 14.6 部署目标，执行 Ad-hoc 签名，并用 `ditto` 保留应用包结构。打包后的测试验证独立应用副本及解压后的 ZIP。产物位于 `dist-macos/`，如已有同名产物，请先移至其他目录。
+
+应用包尚未公证。分享时保留原始 ZIP，并附上校验值。测试使用独立数据目录和模拟聊天服务。

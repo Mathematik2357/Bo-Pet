@@ -30,4 +30,4 @@ CLI 下载超时时，可以从同一次 Actions 运行下载两个产物，分�
 
 ## 单平台测试构建
 
-Windows 在项目根目录运行 `.\build.ps1 -Python (Resolve-Path .\.venv\Scripts\python.exe).Path -TestBuild`。Mac 在原生 ARM64 环境运行 `PYTHON="$PWD/.venv/bin/python" bash build_macos.sh`，然后执行 `.venv/bin/python -B tests/macos_release.py release`。现有 Mac 私有快照工作流仍可作为诊断备用。正式双系统草稿使用同一个 GitHub 运行编号。
+Windows 在项目根目录运行 `.\build.ps1 -Python (Resolve-Path .\.venv\Scripts\python.exe).Path -TestBuild`。Mac 在原生 ARM64 环境运行 `PYTHON="$PWD/.venv/bin/python" bash build_macos.sh`，然后执行 `.venv/bin/python -B tests/macos_release.py release`。正式双系统草稿使用同一个 GitHub 运行编号。
