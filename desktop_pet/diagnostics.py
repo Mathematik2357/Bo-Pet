@@ -466,7 +466,11 @@ def run(app, p, w, settings, tray, phase):
             cfg = load_config()
             assert p.switch_character("hatsune")
             assert p.switch_skin("default")
-            assert p._sprite.directory == Path(sys.executable).parent / "assets/hatsune/skins/default"
+            # Windows runners can refer to the same directory through a short path.
+            external_skin = Path(sys.executable).resolve().parent / "assets/hatsune/skins/default"
+            assert p._sprite.directory.samefile(external_skin), (
+                f"Expected external skin {external_skin}, got {p._sprite.directory}"
+            )
             assert p._sprite.frame("hover") is p._sprite.base
             assert p._sprite.frame("walk") is p._sprite.frame("walk_2") is not p._sprite.base
             assert p._dialogues.system_prompt != DEFAULT_PROMPT and p._sound_effects._choose_sound("click")
