@@ -475,7 +475,10 @@ def run(app, p, w, settings, tray, phase):
             assert p._sprite.frame("walk") is p._sprite.frame("walk_2") is not p._sprite.base
             assert p._dialogues.system_prompt != DEFAULT_PROMPT and p._sound_effects._choose_sound("click")
             assert p.switch_skin("pajamas")
-            assert p._sprite.directory == get_resource_path("assets/hatsune/skins/pajamas")
+            bundled_skin = get_resource_path("assets/hatsune/skins/pajamas")
+            assert p._sprite.directory.samefile(bundled_skin), (
+                f"Expected bundled skin {bundled_skin}, got {p._sprite.directory}"
+            )
             role = next(k for k in p.catalog.characters if k not in ("hatsune", "hutao"))
             assert p.switch_character(role) and p._dialogues.system_prompt == DEFAULT_PROMPT
             assert not p.chat.messages() and not tray.icon().isNull()
