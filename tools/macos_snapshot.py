@@ -30,7 +30,7 @@ MODULES = [
     "desktop_pet.ui.bubble",
     "desktop_pet.ui.chat_window",
 ]
-FILES = ["main.py",
+FILES = ["main.py", "VERSION", "tools/release_version.py",
          "desktop_pet/__init__.py",
          "desktop_pet/ai/__init__.py",
          "desktop_pet/core/__init__.py",

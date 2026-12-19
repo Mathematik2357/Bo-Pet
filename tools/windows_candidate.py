@@ -8,7 +8,7 @@ import zipfile
 from macos_build import assets, ROOT
 from macos_snapshot import FILES, MODULES, snapshot
 
-VERSION = "v1.1.1"
+from release_version import parse_version, version, zip_name
 
 
 def preflight(names):
@@ -20,8 +20,6 @@ def preflight(names):
     assert {p.relative_to(ROOT).as_posix() for p in (ROOT/"assets").rglob("*")
             if p.is_file() and "original" not in p.parts} == planned
     assert len(FILES)==len(set(FILES))
-    for file in ("build_macos.sh", "tests/macos_release.py", ".github/workflows/build-macos.yml"):
-        assert f"DesktopPet-{VERSION}-macOS-arm64.zip" in (ROOT/file).read_text("utf8")
     with TemporaryDirectory() as tmp:
         snapshot(Path(tmp)/"check")
     print("PASS candidate manifest")
@@ -36,10 +34,10 @@ def verify(path):
     assert {3,14,16} <= {entry.id for entry in pe.DIRECTORY_ENTRY_RESOURCE.entries}
     strings = next(info.StringTable[0].entries for group in pe.FileInfo for info in group
                    if info.Key == b"StringFileInfo")
-    assert strings[b"ProductVersion"].decode() == VERSION[1:] and strings[b"ProductName"] == b"DesktopPet"
-    assert strings[b"FileVersion"].decode() == VERSION[1:]
+    assert strings[b"ProductVersion"].decode() == version() and strings[b"ProductName"] == b"DesktopPet"
+    assert strings[b"FileVersion"].decode() == version()
     fixed = pe.VS_FIXEDFILEINFO[0]
-    major, minor, patch = map(int, VERSION[1:].split("."))
+    major, minor, patch = parse_version(version())
     assert fixed.FileVersionMS == fixed.ProductVersionMS == (major << 16 | minor)
     assert fixed.FileVersionLS == fixed.ProductVersionLS == patch << 16
     assert not fixed.FileFlags & 0x2
@@ -64,7 +62,7 @@ def release(path):
     sys.path.insert(0, str(ROOT/"tests"))
     from windows_regression import check
     verify(path)
-    zip_path = path.with_name(f"DesktopPet-{VERSION}-Windows-x64.zip")
+    zip_path = path.with_name(zip_name(version(), "Windows-x64"))
     with zipfile.ZipFile(zip_path, "x", compression=zipfile.ZIP_DEFLATED) as z:
         z.write(path,"DesktopPet.exe")
     with TemporaryDirectory() as temp, zipfile.ZipFile(zip_path) as z:
@@ -81,7 +79,9 @@ def release(path):
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("Enable assertions")
-    if sys.argv[1]=="--preflight":
+    if sys.argv[1] == "--list-assets":
+        print(*assets(), sep="\n")
+    elif sys.argv[1] == "--preflight":
         preflight(sys.argv[2:])
     else:
         release(Path(sys.argv[1]).resolve())

@@ -1,0 +1,85 @@
+name: Dual-platform release builds
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: release-builds
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  windows:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.7"
+          architecture: x64
+      - name: Install pinned Windows dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip check
+      - name: Platform and release regression
+        run: |
+          python -B tests/test_platforms.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -B tests/test_release.py
+      - name: Build and verify Windows ZIP
+        run: |
+          ./build.ps1 -Python python -OutputDirectory dist/release-windows
+          python -B tools/release_version.py manifest Windows-x64 dist/release-windows
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-x64
+          path: |
+            dist/release-windows/*.zip
+            dist/release-windows/build.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  mac:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.7"
+          architecture: arm64
+      - name: Install pinned Mac dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r requirements-macos.txt
+          python -m pip check
+      - name: Cocoa source and loopback checks
+        run: |
+          python -B tests/test_platforms.py
+          python -B tests/macos_release.py source
+      - name: Build and verify macOS ZIP
+        run: |
+          PYTHON="$(command -v python)" bash build_macos.sh
+          python -B tests/macos_release.py release
+          python -B tools/release_version.py manifest macOS-arm64 dist-macos
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: macos-arm64
+          path: |
+            dist-macos/*.zip
+            dist-macos/build.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

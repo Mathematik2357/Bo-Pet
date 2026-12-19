@@ -2,9 +2,9 @@
 
 Windows x64 和 Apple Silicon macOS 14.6+ 的桌面伙伴。支持换装、散步、番茄钟、中英文、快捷启动和可选的 AI 聊天。
 
-**私有开发仓库 · PM-1**　源自已验收的 v1.1.1。这个工作区不附带历史安装包，旧版成品留在原始仓库的 releases/v1.1.1/。Mac 版使用 Ad-hoc 签名，未公证。
+**Bo-Pet 开发仓库**　源自已验收的 v1.1.1。这个工作区不附带历史安装包，旧版成品留在原始仓库的 releases/v1.1.1/。Mac 版使用 Ad-hoc 签名，未公证。
 
-[快速上手](docs/DEVELOPMENT.md) · [架构](docs/ARCHITECTURE.md) · [素材](docs/ASSETS.md) · [参与协作](CONTRIBUTING.md) · [交接](docs/HANDOFF.md) · [更新记录](CHANGELOG.md)
+[快速上手](docs/DEVELOPMENT.md) · [架构](docs/ARCHITECTURE.md) · [素材](docs/ASSETS.md) · [参与协作](CONTRIBUTING.md) · [交接](docs/HANDOFF.md) · [更新记录](CHANGELOG.md) · [双系统发布](docs/RELEASE.md)
 
 ## 开发者快速启动
 

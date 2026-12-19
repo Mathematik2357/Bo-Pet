@@ -16,9 +16,10 @@ from windows_regression import disconnect_server, Loopback, ThreadingHTTPServer,
 
 sys.path.insert(0, str(ROOT))
 from tools.macos_build import assets, signed_bundle
+from tools.release_version import version, zip_name
 
 OUT = ROOT / "dist-macos"
-ZIP = OUT / "DesktopPet-v1.1.1-macOS-arm64.zip"
+ZIP = OUT / zip_name(version(), "macOS-arm64")
 
 
 def check_resources():

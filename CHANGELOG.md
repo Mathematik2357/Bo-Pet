@@ -2,6 +2,12 @@
 
 按发布日期倒序记录。每次完成重要 DLC 或重大架构调整，同步更新[项目交接文档](docs/HANDOFF.md)和本日志。
 
+## v1.1.2
+
+- 整理模块、固定平台依赖，统一离线测试入口。
+- 根据 VERSION 自动生成双系统包名和应用版本信息。
+- 支持同一提交的 Windows x64 与 macOS ARM64 候选构建、校验及 GitHub 草稿发布。
+
 ## v1.1.1 · 2026-12-18
 
 - 修复 macOS 人物透明重影。Windows 和 Apple M3 MacBook Air（Sonoma 14.6）完成人工验收。

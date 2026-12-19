@@ -51,14 +51,15 @@ jobs:
       - name: Verify and launch independent copy and unpacked ZIP
         run: |
           python -B tests/macos_release.py release
+          zip="$(python -B tools/release_version.py zip-name macOS-arm64)"
           cd dist-macos
-          shasum -a 256 -c DesktopPet-v1.1.1-macOS-arm64.zip.sha256
+          shasum -a 256 -c "$zip.sha256"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-pet-arm64
           path: |
-            dist-macos/DesktopPet-v1.1.1-macOS-arm64.zip
-            dist-macos/DesktopPet-v1.1.1-macOS-arm64.zip.sha256
+            dist-macos/DesktopPet-*-macOS-arm64.zip
+            dist-macos/DesktopPet-*-macOS-arm64.zip.sha256
             dist-macos/report.txt
           retention-days: 3
           if-no-files-found: error

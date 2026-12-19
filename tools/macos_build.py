@@ -7,7 +7,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+if __package__:
+    from .release_version import ROOT, mac_build_number, version
+else:
+    from release_version import ROOT, mac_build_number, version
 
 
 def assets():
@@ -100,8 +103,8 @@ def signed_bundle(bundle):
     contents = bundle / "Contents"
     info = plistlib.loads((contents / "Info.plist").read_bytes())
     expected = dict(CFBundleName="DesktopPet", CFBundleDisplayName="DesktopPet",
-                    CFBundleIdentifier="io.desktoppet.DesktopPet", CFBundleShortVersionString="1.1.1",
-                    CFBundleVersion="11101", LSMinimumSystemVersion="14.6", LSUIElement=False,
+                    CFBundleIdentifier="io.desktoppet.DesktopPet", CFBundleShortVersionString=version(),
+                    CFBundleVersion=mac_build_number(version()), LSMinimumSystemVersion="14.6", LSUIElement=False,
                     CFBundleExecutable="DesktopPet")
     if any(info.get(k) != v for k, v in expected.items()) or not os.access(
             contents / "MacOS/DesktopPet", os.X_OK):
@@ -160,8 +163,8 @@ def verify(bundle, *, signed=False):
     info = contents / "Info.plist"
     data = plistlib.loads(info.read_bytes())
     data.update(CFBundleName="DesktopPet", CFBundleDisplayName="DesktopPet",
-                CFBundleIdentifier="io.desktoppet.DesktopPet", CFBundleShortVersionString="1.1.1",
-                CFBundleVersion="11101", LSMinimumSystemVersion="14.6", LSUIElement=False)
+                CFBundleIdentifier="io.desktoppet.DesktopPet", CFBundleShortVersionString=version(),
+                CFBundleVersion=mac_build_number(version()), LSMinimumSystemVersion="14.6", LSUIElement=False)
     info.write_bytes(plistlib.dumps(data))
     print(f"Verified {len(binaries)} binaries, {len(actual)} assets")
 

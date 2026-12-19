@@ -9,7 +9,7 @@ unset DEEPSEEK_API_KEY
 py="${PYTHON:-python3}"
 out="$PWD/dist-macos"
 app="$out/DesktopPet.app"
-zip="$out/DesktopPet-v1.1.1-macOS-arm64.zip"
+zip="$out/$("$py" -B tools/release_version.py zip-name macOS-arm64)"
 mkdir -p "$out"
 [[ ! -e $app && ! -e $zip ]] || { echo 'Archive previous Mac output first' >&2; exit 1; }
 work=$(mktemp -d "$out/work.XXXXXXXX")
